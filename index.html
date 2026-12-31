@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Mat i februari</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;accent-color:#000}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:20px/1.45 "Times New Roman",Times,serif;overflow-wrap:break-word}
+main{max-width:620px;margin:auto;padding:20px 16px 60px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr)}.row>label{height:50px;display:flex;align-items:center;cursor:pointer}.row>label input{width:24px;height:24px;margin:0}.done summary{text-decoration:line-through}
+header{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid #000}h1{font-size:28px;line-height:1.15;margin:auto;max-width:620px;padding:12px 16px}h2{font-size:24px;margin:32px 0 4px}
+p{margin:0 0 14px}
+summary{cursor:pointer;padding:10px 0;-webkit-tap-highlight-color:transparent}
+details[open]>summary{font-weight:700}
+.in{padding:4px 0 20px}
+ul{list-style:none;padding:0;margin:0 0 14px}li label{display:flex;gap:12px;align-items:center;min-height:44px}li input{width:22px;height:22px;margin:0;flex:none}
+img{display:block;width:100%;height:auto;margin:0 0 14px}
+svg{display:block;width:100%;max-width:420px;height:auto;margin:0 0 14px}svg text{font:22px "Times New Roman",Times,serif}
+</style></head><body><header><h1>Mat i februari</h1></header><main>
+<p>Tryck på ett steg för att fälla ut det. Bocka av det när det är klart.</p>
+<p>Så här ska varje datum se ut:</p>
+<img src="agg.jpg" width="1240" height="827" alt="Två rosa ägghalvor med gul fyllning och gräslök ligger på bakplåtspapper ovanpå ett vitt brev. Datumet 9 syns ovanför äggen. Brevet är 10 cm brett och 7,4 cm högt.">
+<div id="steps"></div>
+<h2>Recept</h2><details><summary>Varifrån receptet kommer</summary><div class="in"><p>Idén med rödbetsspad kommer från <a href="https://www.thekitchn.com/recipe-beet-pickled-deviled-eggs-151550">The Kitchns recept på rosa fyllda ägg</a>. Där färgas äggen hela i minst 12 timmar. Här färgas vitorna i stället efter att de har delats, eftersom det går fortare och ger färg även på snittytan. Mängderna är uppskattade för 30 ägg.</p></div></details>
+</main>
+<script>{
+const shop=['30 ägg','5 burkar inlagda rödbetor','Ättiksprit 12 %','Majonnäs, 3 dl','Dijonsenap','Salt','Gräslök, 1 kruka eller knippe','Is, 1 påse','Vitt bakplåtspapper','Vita A4, 10 ark','Svart penna','2 stora fryspåsar till vitorna','1 liten fryspåse till fyllningen','Hushållspapper','Servetter, 30 stycken','3 likadana vita pappersbrickor, minst 42 × 33 cm i botten (1 i reserv)'];
+const pack=['Rosa vitor i låda med lock','Fyllning i fryspåse','Gräslök','28 brev i en torr mapp','28 bitar bakplåtspapper i mappen','2 tomma ark och pennan','Linjal','Sax','Skärbräda','Hushållspapper','Servetter','Tom skål för använt bakplåtspapper','3 vita pappersbrickor'];
+const fold=`<svg viewBox="0 0 420 170" role="img" aria-label="En lapp på högkant viks på mitten och blir ett liggande brev"><rect x="20" y="10" width="105" height="148" fill="#fff" stroke="#000"/><path d="M20 84h105" stroke="#000" stroke-dasharray="6 5"/><text x="135" y="89">vik här</text><path d="M205 84h40m-10-8l10 8-10 8" fill="none" stroke="#000"/><rect x="270" y="47" width="105" height="74" fill="#fff" stroke="#000"/><path d="M270 47h105" stroke="#000" stroke-width="3"/><text x="270" y="38">vecket upptill</text><text x="270" y="142">10 × 7,4 cm</text></svg>`;
+const trays=`<svg viewBox="0 0 420 192" role="img" aria-label="Bricka 1 har fyra kolumner med måndag till torsdag. Bricka 2 har tre kolumner med fredag till söndag."><rect x="4" y="26" width="208" height="158" fill="none" stroke="#000" stroke-width="2"/><rect x="212" y="26" width="204" height="158" fill="none" stroke="#000" stroke-width="2"/><text x="4" y="18">bricka 1</text><text x="212" y="18">bricka 2</text><rect x="14" y="34" width="44" height="31" fill="#fff" stroke="#000"/><text x="36" y="56" text-anchor="middle" style="font-size:18px">1</text><rect x="62" y="34" width="44" height="31" fill="#fff" stroke="#000"/><text x="84" y="56" text-anchor="middle" style="font-size:18px">2</text><rect x="110" y="34" width="44" height="31" fill="#fff" stroke="#000"/><text x="132" y="56" text-anchor="middle" style="font-size:18px">3</text><rect x="158" y="34" width="44" height="31" fill="#fff" stroke="#000"/><text x="180" y="56" text-anchor="middle" style="font-size:18px">4</text><rect x="240" y="34" width="44" height="31" fill="#fff" stroke="#000"/><text x="262" y="56" text-anchor="middle" style="font-size:18px">5</text><rect x="288" y="34" width="44" height="31" fill="#fff" stroke="#000"/><text x="310" y="56" text-anchor="middle" style="font-size:18px">6</text><rect x="336" y="34" width="44" height="31" fill="#fff" stroke="#000"/><text x="358" y="56" text-anchor="middle" style="font-size:18px">7</text><rect x="14" y="70" width="44" height="31" fill="#fff" stroke="#000"/><text x="36" y="92" text-anchor="middle" style="font-size:18px">8</text><rect x="62" y="70" width="44" height="31" fill="#fff" stroke="#000"/><text x="84" y="92" text-anchor="middle" style="font-size:18px">9</text><rect x="110" y="70" width="44" height="31" fill="#fff" stroke="#000"/><text x="132" y="92" text-anchor="middle" style="font-size:18px">10</text><rect x="158" y="70" width="44" height="31" fill="#fff" stroke="#000"/><text x="180" y="92" text-anchor="middle" style="font-size:18px">11</text><rect x="240" y="70" width="44" height="31" fill="#fff" stroke="#000"/><text x="262" y="92" text-anchor="middle" style="font-size:18px">12</text><rect x="288" y="70" width="44" height="31" fill="#fff" stroke="#000"/><text x="310" y="92" text-anchor="middle" style="font-size:18px">13</text><rect x="336" y="70" width="44" height="31" fill="#fff" stroke="#000"/><text x="358" y="92" text-anchor="middle" style="font-size:18px">14</text><rect x="14" y="106" width="44" height="31" fill="#fff" stroke="#000"/><text x="36" y="128" text-anchor="middle" style="font-size:18px">15</text><rect x="62" y="106" width="44" height="31" fill="#fff" stroke="#000"/><text x="84" y="128" text-anchor="middle" style="font-size:18px">16</text><rect x="110" y="106" width="44" height="31" fill="#fff" stroke="#000"/><text x="132" y="128" text-anchor="middle" style="font-size:18px">17</text><rect x="158" y="106" width="44" height="31" fill="#fff" stroke="#000"/><text x="180" y="128" text-anchor="middle" style="font-size:18px">18</text><rect x="240" y="106" width="44" height="31" fill="#fff" stroke="#000"/><text x="262" y="128" text-anchor="middle" style="font-size:18px">19</text><rect x="288" y="106" width="44" height="31" fill="#fff" stroke="#000"/><text x="310" y="128" text-anchor="middle" style="font-size:18px">20</text><rect x="336" y="106" width="44" height="31" fill="#fff" stroke="#000"/><text x="358" y="128" text-anchor="middle" style="font-size:18px">21</text><rect x="14" y="142" width="44" height="31" fill="#fff" stroke="#000"/><text x="36" y="164" text-anchor="middle" style="font-size:18px">22</text><rect x="62" y="142" width="44" height="31" fill="#fff" stroke="#000"/><text x="84" y="164" text-anchor="middle" style="font-size:18px">23</text><rect x="110" y="142" width="44" height="31" fill="#fff" stroke="#000"/><text x="132" y="164" text-anchor="middle" style="font-size:18px">24</text><rect x="158" y="142" width="44" height="31" fill="#fff" stroke="#000"/><text x="180" y="164" text-anchor="middle" style="font-size:18px">25</text><rect x="240" y="142" width="44" height="31" fill="#fff" stroke="#000"/><text x="262" y="164" text-anchor="middle" style="font-size:18px">26</text><rect x="288" y="142" width="44" height="31" fill="#fff" stroke="#000"/><text x="310" y="164" text-anchor="middle" style="font-size:18px">27</text><rect x="336" y="142" width="44" height="31" fill="#fff" stroke="#000"/><text x="358" y="164" text-anchor="middle" style="font-size:18px">28</text></svg>`;
+const card=`<img src="agg.jpg" width="1240" height="827" alt="Två rosa ägghalvor med gul fyllning och gräslök ligger på bakplåtspapper ovanpå ett vitt brev. Datumet 9 syns ovanför äggen. Brevet är 10 cm brett och 7,4 cm högt.">`;
+const S=[
+['Köp allt på listan.','Börja här, eftersom affärerna kan stänga tidigt på nyårsafton.','alla varor är hemma.',{l:shop}],
+['Koka upp vatten i den största kastrullen.','Fyll den till hälften.','vattnet bubblar kraftigt.'],
+['Lägg i 10 ägg och ställ en timer på 10 minuter.','Sänk ner ett ägg i taget med en sked. Vattnet ska täcka äggen.','timern ringer.'],
+['Flytta äggen till en bunke med kallt vatten och is.','Låt dem ligga i 10 minuter.','äggen känns kalla.'],
+['Gör om steg 3 och 4 två gånger till.','Koka 10 ägg varje gång. Låt vattnet koka upp igen emellan.','30 ägg är kokta och kalla.'],
+['Skala alla ägg.','Knäck skalet runt om och skala under rinnande kallt vatten.','inga skalbitar sitter kvar.'],
+['Dela varje ägg på längden.','Skär från den smala änden till den breda. Torka av kniven mellan äggen.','det finns 60 halvor.'],
+['Lägg alla gulor i en bunke.','Tryck lätt på baksidan av vitan så lossnar gulan.','vitorna är tomma.'],
+['Skär en tunn skiva från undersidan av varje vita.','Skivan ska vara ungefär 2 mm tjock. Skär inte hål.','vitan står still på bordet.'],
+['Sila rödbetsspadet ner i en ren bunke.','Använd spadet från alla fem burkar. Rör i 2 matskedar ättiksprit. Spara rödbetorna till en annan dag.','spadet är fritt från bitar.'],
+['Lägg vitorna i två stora fryspåsar och häll på spadet.','30 vitor i varje påse och hälften av spadet i varje. Tryck ut luften och knyt ihop. Ställ påsarna i en bunke.','alla vitor har kontakt med spadet.'],
+['Ställ påsarna i kylen.','Vänd dem efter 30 minuter. Titta på färgen efter 1 timme. Låt vitorna ligga i högst 4 timmar. Bocka av steget direkt, så visas klockslagen i steg 13–21.','påsarna står i kylen.',{t:1}],
+['Mosa gulorna med en gaffel.','','det inte finns några klumpar.'],
+['Rör ner majonnäs, senap och salt.','2 dl majonnäs, 2 matskedar dijonsenap och en halv tesked salt. Är fyllningen torr, tillsätt 1 matsked majonnäs i taget.','fyllningen ligger kvar på en sked som hålls upp och ner.'],
+['Skeda över fyllningen i den lilla fryspåsen och lägg den i kylen.','Klipp inte hål i påsen än.','påsen är stängd och ligger i kylen.'],
+['Dela 7 A4 i fyra lika stora lappar.','Vik arket på mitten två gånger, åt var sitt håll. Klipp i vecken. Klipp sedan bort 0,5 cm från långsidan på varje lapp.','det finns 28 lappar på 10 × 14,8 cm.'],
+['Vik varje lapp på mitten.','Kortsida mot kortsida. Pressa vecket platt med en sked.','det finns 28 brev på 10 × 7,4 cm.',{f:fold}],
+['Skriv datumen 1 till 28 på breven.','Ett datum per brev, på utsidan, i mitten, precis under vecket. Siffran ska vara knappt 1 cm hög. Samma person skriver alla.','alla tal från 1 till 28 finns.'],
+['Skriv texten inuti varje brev.','Texterna är inte bestämda än. Hoppa till steg 20 så länge och kom tillbaka hit.','alla 28 brev har text på insidan.'],
+['Klipp 28 bitar bakplåtspapper.','Varje bit ska vara 10 × 5,9 cm. Använd linjal.','en bit täcker brevet men inte datumet.'],
+['Packa.','Häll av spadet från vitorna och lägg dem i en låda med hushållspapper i botten.','allt på packlistan är packat.',{l:pack}],
+['Åk taxi till festen.','Håll lådan plant i knät. Håll mappen med breven för sig, så att den inte blir blöt.','vitorna och fyllningen står i kylen på festen.'],
+['Lägg breven på pappersbrickorna i köket.','Vecket och datumet ska vara uppåt. Följ bilden. 0,5 cm mellan breven och 1 cm mellan raderna. Raderna ska ligga lika högt på båda brickorna.','måndag till torsdag ligger på bricka 1 och fredag till söndag på bricka 2.',{f:trays}],
+['Lägg en bit bakplåtspapper på varje brev.','Kant i kant med brevet nedtill.','alla 28 datum syns.'],
+['Torka vitorna och ställ dem på skärbrädan.','Tryck lätt med hushållspapper på alla sidor.','papperet inte längre blir rosa.'],
+['Fyll vitorna.','Klipp ett hål på 1 cm i påsens hörn. Tryck ut en slät klick i varje vita. Lägg på ett strå gräslök på 3 cm.','56 halvor är fyllda.'],
+['Lägg två halvor på varje datum.','Bredvid varandra, med den smala änden uppåt mot datumet. Äggen kan stå framme i högst 2 timmar.','alla 28 brev har två halvor.',{f:card}],
+['Ställ ut brickorna på bordet.','Bär en bricka i taget med en hand under mitten. Ställ bricka 1 till vänster och bricka 2 till höger, kant i kant. Lägg servetterna och den tomma skålen till höger om brickorna.','den 4:e ligger bredvid den 5:e.']];
+
+const G={1:'Hemma',22:'Taxin',23:'På festen'};
+const $=q=>document.querySelector(q),K='februari28b';let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+const hm=t=>new Date(t).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
+const list=(a,k)=>`<ul>${a.map((x,i)=>`<li><label><input type="checkbox" id="${k}${i}">${x}</label></li>`).join('')}</ul>`;
+$('#steps').innerHTML=S.map(([t,h,k,x={}],i)=>{const n=i+1;return`${G[n]?`<h2>${G[n]}</h2>`:''}<div class="row" id="steg-${n}"><label><input type="checkbox" id="k${n}" aria-label="Steg ${n} är klart"></label><details><summary>Steg ${n}. ${t}</summary><div class="in">${x.f||''}${h?`<p>${h}</p>`:''}${x.l?list(x.l,n==1?'h':'p'):''}<p>Klart när ${k}</p>${n>12&&n<22?'<p class="eggs"></p>':''}</div></details></div>`}).join('');
+const show=()=>{for(let n=1;n<=S.length;n++)$('#steg-'+n).classList.toggle('done',!!d['k'+n]);
+document.querySelectorAll('.eggs').forEach(e=>e.textContent=d.t?`Vitorna lades i kylen ${hm(d.t)}. Titta på färgen ${hm(d.t+36e5)}. Ta upp dem senast ${hm(d.t+144e5)}.`:'')};
+document.querySelectorAll('input').forEach(e=>{e.checked=!!d[e.id];e.onchange=()=>{d[e.id]=e.checked;if(e.id=='k12')d.t=e.checked?Date.now():0;save();show()}});
+show();
+}</script></body></html>
